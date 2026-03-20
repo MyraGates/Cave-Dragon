@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Cave Dragon Game</title>
+
+    <!-- Link to external CSS file -->
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <!-- Game Title -->
+    <h1>🐉 Cave Dragon Hoard Game 🐉</h1>
+
+    <div class="game-container">
+
+        <!-- Category selection dropdown -->
+        <label>Choose a category:</label><br />
+        <select id="category"></select>
+
+        <br />
+
+        <!-- Player guess input -->
+        <label>Guess how many:</label><br />
+        <input type="number" id="guess" min="1" />
+
+        <br />
+
+        <!-- Buttons -->
+        <button id="guessBtn">Guess!</button>
+        <button id="playAgainBtn" class="hidden">Play Again</button>
+
+        <!-- Message feedback -->
+        <div id="message"></div>
+
+        <!-- Round counter -->
+        <div id="round">Round: 1</div>
+
+        <!-- Scene container for cave + dragon -->
+        <div class="scene">
+            <!-- Cave image (shown first) -->
+            <img id="cave" src="cave.jpg" />
+
+            <!-- Dragon image (hidden until correct guess) -->
+            <img id="dragon" src="dragon2.jpg" />
+        </div>
+    </div>
+
+    <!-- Link to JavaScript file -->
+    <script src="script.js"></script>
+</body>
+
+</html>

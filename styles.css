@@ -1,0 +1,59 @@
+/* Basic page styling */
+body {
+    font-family: Arial;
+    text-align: center;
+    background: #1e1e2f;
+    color: white;
+}
+
+/* Container spacing */
+.game-container {
+    margin-top: 40px;
+}
+
+/* Inputs and buttons styling */
+select,
+input,
+button {
+    padding: 10px;
+    margin: 10px;
+}
+
+/* Utility class to hide elements */
+.hidden {
+    display: none;
+}
+
+/* Scene container holds images stacked */
+.scene {
+    position: relative;
+    width: 300px;
+    margin: auto;
+}
+
+/* Both images overlap each other */
+#cave,
+#dragon {
+    width: 100%;
+    position: absolute;
+    left: 0;
+    z-index: 1;
+}
+
+/* Dragon starts hidden and below */
+#dragon {
+    width: 100%;
+    position: absolute;
+    left: 0;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.8s ease;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* When this class is added, dragon slides up and fades in */
+.show-dragon {
+    transform: translateY(0);
+    opacity: 1;
+}
