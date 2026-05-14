@@ -1,59 +1,114 @@
-/* Basic page styling */
+/* Page styling */
 body {
-    font-family: Arial;
+    font-family: Arial, sans-serif;
     text-align: center;
     background: #1e1e2f;
     color: white;
+    margin: 0;
+    padding: 20px;
 }
 
-/* Container spacing */
+/* Main container */
 .game-container {
-    margin-top: 40px;
+    max-width: 500px;
+    margin: auto;
 }
 
-/* Inputs and buttons styling */
+/* Inputs and buttons */
 select,
 input,
 button {
-    padding: 10px;
+    padding: 12px;
     margin: 10px;
+    width: 80%;
+    max-width: 250px;
+    border-radius: 8px;
+    border: none;
+    font-size: 16px;
 }
 
-/* Utility class to hide elements */
+/* Buttons */
+button {
+    cursor: pointer;
+    background: #5a4fcf;
+    color: white;
+}
+
+button:hover {
+    background: #7469e6;
+}
+
+/* Hidden utility */
 .hidden {
     display: none;
 }
 
-/* Scene container holds images stacked */
+/* Scene container */
 .scene {
     position: relative;
-    width: 300px;
-    margin: auto;
+    width: 100%;
+    max-width: 320px;
+    height: 320px;
+    margin: 30px auto;
 }
 
-/* Both images overlap each other */
+/* Images */
 #cave,
 #dragon {
     width: 100%;
     position: absolute;
     left: 0;
+    top: 0;
+}
+
+/* Cave visible by default */
+#cave {
     z-index: 1;
-}
-
-/* Dragon starts hidden and below */
-#dragon {
-    width: 100%;
-    position: absolute;
-    left: 0;
-    transform: translateY(100px);
-    opacity: 0;
-    transition: all 0.8s ease;
-    z-index: 2;
-    pointer-events: none;
-}
-
-/* When this class is added, dragon slides up and fades in */
-.show-dragon {
-    transform: translateY(0);
     opacity: 1;
+    transition: opacity 0.5s ease;
+}
+
+/* Hide cave smoothly */
+.hide-cave {
+    opacity: 0;
+}
+
+/* Dragon starts hidden */
+#dragon {
+    z-index: 2;
+    opacity: 0;
+    transform: translateY(100px);
+    transition: all 0.8s ease;
+}
+
+/* Dragon animation */
+.show-dragon {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+}
+
+/* Message styling */
+#message {
+    margin-top: 15px;
+    font-size: 20px;
+    min-height: 30px;
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+
+    h1 {
+        font-size: 24px;
+    }
+
+    select,
+    input,
+    button {
+        width: 90%;
+    }
+
+    .scene {
+        max-width: 260px;
+        height: 260px;
+    }
 }

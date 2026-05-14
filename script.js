@@ -8,84 +8,98 @@ const categories = {
     shiny_things: 25
 };
 
-// Stores the randomly generated values for each round
+// Stores random values
 let hoard = {};
-
-// Tracks current round number
 let round = 1;
 
-// Get elements from the page
+// Page elements
 const categorySelect = document.getElementById("category");
 const message = document.getElementById("message");
 const roundText = document.getElementById("round");
 const dragon = document.getElementById("dragon");
 const cave = document.getElementById("cave");
+const guessInput = document.getElementById("guess");
+const playAgainBtn = document.getElementById("playAgainBtn");
 
-// Populate dropdown with category options
+// Populate dropdown
 for (let cat in categories) {
     const option = document.createElement("option");
-    option.value = cat;        // value used in logic
-    option.textContent = cat;  // text shown to player
+    option.value = cat;
+    option.textContent = cat.replace("_", " ");
     categorySelect.appendChild(option);
 }
 
-// Starts a new round
+// Start new round
 function newRound() {
+
     hoard = {};
 
-    // Generate new random values for each category
+    // Generate random values
     for (let cat in categories) {
-        hoard[cat] = Math.floor(Math.random() * categories[cat]) + 1;
+        hoard[cat] =
+            Math.floor(Math.random() * categories[cat]) + 1;
     }
 
     // Reset UI
     message.textContent = "";
-    dragon.classList.remove("show-dragon");
-    cave.style.display = "block";
-    document.getElementById("playAgainBtn").classList.add("hidden");
+    guessInput.value = "";
 
-    // Update round display
+    dragon.classList.remove("show-dragon");
+    cave.classList.remove("hide-cave");
+
+    playAgainBtn.classList.add("hidden");
+
     roundText.textContent = "Round: " + round;
 }
 
-// Checks the player's guess
+// Check guess
 function checkGuess() {
+
     const category = categorySelect.value;
-    const guess = parseInt(document.getElementById("guess").value);
+    const guess = parseInt(guessInput.value);
+
     const correct = hoard[category];
 
     // Validate input
-    if (!guess) {
+    if (isNaN(guess)) {
         message.textContent = "Enter a number!";
         return;
     }
 
-    // Compare guess to correct value
-    if (true) {
-        message.textContent = "🎉 The dragon is happy! 🎉";
+    // Correct guess
+    if (guess === correct) {
 
-        // Show dragon animation
-        cave.style.display = "none";
+        message.textContent =
+            `🎉 Correct! The dragon had ${correct} ${category.replace("_", " ")}!`;
+
+        // Show dragon
+        cave.classList.add("hide-cave");
         dragon.classList.add("show-dragon");
 
-        // Show play again button
-        document.getElementById("playAgainBtn").classList.remove("hidden");
+        playAgainBtn.classList.remove("hidden");
 
-    } else if (guess < correct) {
+    }
+    // Too low
+    else if (guess < correct) {
+
         message.textContent = "Too low!";
-    } else {
+    }
+    // Too high
+    else {
+
         message.textContent = "Too high!";
     }
 }
 
-// Button event listeners
-document.getElementById("guessBtn").addEventListener("click", checkGuess);
+// Button events
+document
+    .getElementById("guessBtn")
+    .addEventListener("click", checkGuess);
 
-// When player clicks play again, increase round and reset game
-document.getElementById("playAgainBtn").addEventListener("click", () => {
+playAgainBtn.addEventListener("click", () => {
     round++;
     newRound();
 });
 
-// Start the game when page loads
+// Start game
 newRound();
